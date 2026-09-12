@@ -1,0 +1,16 @@
+{
+  "domain": "sklight",
+  "name": "SKLight Lanterns (Honeywell / Sky Rich Star)",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/Benj851Live/sklight",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "bluetooth": [
+    { "local_name": "SKLight", "connectable": true },
+    { "manufacturer_id": 12561, "connectable": true }
+  ],
+  "requirements": [],
+  "version": "0.1.0"
+}

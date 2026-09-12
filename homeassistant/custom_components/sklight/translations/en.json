@@ -1,0 +1,19 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "title": "Add SKLight lantern",
+        "description": "Add {name} ({address})? These are the Honeywell / Sky Rich Star colour-changing wall lanterns."
+      },
+      "user": {
+        "title": "Add SKLight lantern",
+        "data": { "address": "Lantern" }
+      }
+    },
+    "abort": {
+      "already_configured": "This lantern is already set up.",
+      "no_devices_found": "No SKLight lanterns are in range of any Home Assistant Bluetooth radio."
+    }
+  }
+}
