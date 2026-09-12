@@ -144,8 +144,12 @@ def main():
     ap.add_argument("--log", default=str(BASE / "sklight-agent.log"))
     a = ap.parse_args()
     key = a.key or (Path(a.key_file).read_text().strip() if a.key_file else None)
+    if not key and (BASE / "agent.key").exists():          # key file dropped next to the program
+        key = (BASE / "agent.key").read_text().strip()
+    if not a.server and (BASE / "agent.server").exists():
+        a.server = (BASE / "agent.server").read_text().strip()
     if not a.server or not key:
-        ap.error("--server and --key (or --key-file) are required")
+        ap.error("--server and --key are required (or put agent.server / agent.key files next to the program)")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
                         handlers=[logging.FileHandler(a.log, encoding="utf-8"), logging.StreamHandler(sys.stdout)])
     logging.info("sklight agent %s -> %s as %r", core.VERSION, a.server, a.name)

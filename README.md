@@ -98,7 +98,9 @@ python sklight_agent.py --server https://lights.example.com --key YOUR_AGENT_KEY
 ```
 
 Run it on any machine with Bluetooth that sits within ~10 feet of the
-lanterns. A Raspberry Pi Zero 2 W on a porch outlet is ideal for an
+lanterns. Instead of flags you can drop two one-line files next to the
+program: `agent.server` (the URL) and `agent.key` (the key), so a
+double-click starts it. A Raspberry Pi Zero 2 W on a porch outlet is ideal for an
 always-on setup; a laptop works for occasional use. The agent long-polls the
 server for commands, executes them, and reports each lantern's signal and
 state back. The server side is a tiny two-endpoint contract described in
