@@ -123,7 +123,7 @@ class Agent:
             try:
                 await asyncio.wait_for(self.dirty.wait(), timeout=3)
             except asyncio.TimeoutError:
-                pass
+                pass  # no change within 3 s: report anyway, this is the normal heartbeat
             self.dirty.clear()
             results, self.results = self.results, []
             body = {
@@ -180,7 +180,7 @@ def main():
     try:
         asyncio.run(Agent(a.server, key, a.name, a.scan_every).run())
     except KeyboardInterrupt:
-        pass
+        pass  # Ctrl-C is the normal way to stop the agent
 
 
 if __name__ == "__main__":
