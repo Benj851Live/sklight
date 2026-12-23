@@ -115,8 +115,8 @@ class SKLightDevice:
                 await self._write(client, CHAR_TIME, time_bytes())
                 try:
                     await client.read_gatt_char(CHAR_TIMER)
-                except Exception:  # noqa: BLE001 - optional read
-                    pass
+                except Exception as e:  # noqa: BLE001 - optional read
+                    _LOGGER.debug("%s optional timer read failed: %s", self.name, e)
                 for p in packets:
                     _LOGGER.debug("%s <- %s", self.name, p.hex())
                     await self._write(client, CHAR_CMD, p)
