@@ -23,6 +23,8 @@ import asyncio
 import logging
 import sys
 
+from bleak import BleakScanner
+
 from sklight_core import (
     ADV_NAME,
     SCENE_NAMES,
@@ -34,7 +36,6 @@ from sklight_core import (
     pkt_scene,
     pkt_white,
 )
-from bleak import BleakScanner
 
 
 async def scan(seconds, want_mac=None):
