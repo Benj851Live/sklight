@@ -124,6 +124,20 @@ read a challenge from `fff3`, answer with two XOR bytes derived from the
 lantern's MAC, write the clock to `fff6`, then send 7-byte `FA xx ...`
 packets to `fff1`.
 
+## Tests
+
+The tests in `tests/` cover the parts that need no Bluetooth radio: packet
+building, the handshake answer, advertisement decoding, state reports, the
+allow-list of commands, the web UI's access-token check and the retry
+behaviour of a lantern session (against a stand-in for the Bluetooth
+library). Install the requirements plus pytest and run it from the top
+folder:
+
+    pip install -r requirements.txt pytest
+    python -m pytest
+
+No lantern or radio is needed.
+
 ## Legal
 
 Independent project, not affiliated with Honeywell, Resideo, Sky Rich Star,
