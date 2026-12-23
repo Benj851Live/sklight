@@ -1,4 +1,5 @@
 """Config flow: discover SKLight lanterns over Bluetooth."""
+
 from __future__ import annotations
 
 from typing import Any

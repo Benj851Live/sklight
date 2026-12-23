@@ -1,4 +1,5 @@
 """BLE transport for one SKLight lantern: handshake + 7-byte commands."""
+
 from __future__ import annotations
 
 import asyncio
@@ -65,7 +66,7 @@ class SKLightState:
 
     def __init__(self) -> None:
         self.is_on: bool | None = None
-        self.mode: str | None = None       # rgb | white | scene
+        self.mode: str | None = None  # rgb | white | scene
         self.rgb: tuple[int, int, int] | None = None
         self.white: int | None = None
         self.scene: int | None = None
@@ -104,9 +105,7 @@ class SKLightDevice:
             reports: list[bytes] = []
             # lanterns sit at the edge of the garage proxy's range (-97..-101 dBm);
             # sessions drop mid-write and the proxy slot takes a moment to free up
-            client = await establish_connection(
-                BleakClientWithServiceCache, self.ble_device, self.name, max_attempts=6
-            )
+            client = await establish_connection(BleakClientWithServiceCache, self.ble_device, self.name, max_attempts=6)
             try:
                 await client.start_notify(CHAR_NOTIFY, lambda _h, d: reports.append(bytes(d)))
                 challenge = await client.read_gatt_char(CHAR_AUTH)

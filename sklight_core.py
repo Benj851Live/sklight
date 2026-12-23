@@ -7,6 +7,7 @@ Everything that talks to a lantern lives here; sklight.py (CLI), sklight_ui.py
 (local web UI) and sklight_agent.py (remote bridge) are thin front ends.
 See docs/protocol.md for the wire format.
 """
+
 import asyncio
 import datetime
 import logging
@@ -23,23 +24,22 @@ def uuid16(short):
     return f"0000{short}-0000-1000-8000-00805f9b34fb"
 
 
-CHAR_CMD = uuid16("fff1")      # write: 7-byte command packets
-CHAR_NOTIFY = uuid16("fff2")   # notify: state reports
-CHAR_AUTH = uuid16("fff3")     # read challenge / write response
-CHAR_TIME = uuid16("fff6")     # write clock [weekday HH mm ss]
-CHAR_TIMER = uuid16("fff7")    # timer schedule (read once after handshake, like the app)
-SVC_ADV = uuid16("fff4")       # service uuid carried in the advertisement
-MFG_PASSWORD = 0x3111          # 12 bytes; password[i] = d[8+i] ^ d[2+i]
-MFG_NAME = 0x4360              # ascii device name
+CHAR_CMD = uuid16("fff1")  # write: 7-byte command packets
+CHAR_NOTIFY = uuid16("fff2")  # notify: state reports
+CHAR_AUTH = uuid16("fff3")  # read challenge / write response
+CHAR_TIME = uuid16("fff6")  # write clock [weekday HH mm ss]
+CHAR_TIMER = uuid16("fff7")  # timer schedule (read once after handshake, like the app)
+SVC_ADV = uuid16("fff4")  # service uuid carried in the advertisement
+MFG_PASSWORD = 0x3111  # 12 bytes; password[i] = d[8+i] ^ d[2+i]
+MFG_NAME = 0x4360  # ascii device name
 ADV_NAME = "SKLight"
 
-WHITE_FLOOR = 86               # the vendor app clamps the warm-white slider here
+WHITE_FLOOR = 86  # the vendor app clamps the warm-white slider here
 
 CMD_RGB, CMD_WHITE, CMD_POWER, CMD_SCENE = 0x01, 0x02, 0x03, 0x04
 
 # Built-in animation names, from the vendor app's string table (p1..p9).
-SCENE_NAMES = ["Glimmer", "Flash", "Dazzle", "Wink", "Vivid",
-               "Spectrum", "Patriotic", "Spring", "Christmas"]
+SCENE_NAMES = ["Glimmer", "Flash", "Dazzle", "Wink", "Vivid", "Spectrum", "Patriotic", "Spring", "Christmas"]
 
 
 # ---------------------------------------------------------------- protocol --
@@ -96,9 +96,7 @@ def decode_adv(adv):
 
 
 def is_sklight(adv):
-    return (adv.local_name == ADV_NAME
-            or SVC_ADV in (adv.service_uuids or [])
-            or MFG_PASSWORD in adv.manufacturer_data)
+    return adv.local_name == ADV_NAME or SVC_ADV in (adv.service_uuids or []) or MFG_PASSWORD in adv.manufacturer_data
 
 
 def describe(data):
@@ -153,7 +151,7 @@ class Lantern:
         self.error = None
         self.busy = False
         self.fails = 0
-        self.pending = None            # (command_id, packet)
+        self.pending = None  # (command_id, packet)
         self.event = asyncio.Event()
         self.lock = asyncio.Lock()
 
@@ -190,7 +188,7 @@ class Lantern:
         await c.start_notify(CHAR_NOTIFY, self._on_report)
         challenge = await c.read_gatt_char(CHAR_AUTH)
         resp = auth_response(self.mac, bytes(challenge))
-        for _ in range(3):                      # the vendor app writes it three times
+        for _ in range(3):  # the vendor app writes it three times
             await self._write(CHAR_AUTH, resp)
         await self._write(CHAR_TIME, time_bytes())
         try:
@@ -219,7 +217,7 @@ class Lantern:
                         if not (self.client and self.client.is_connected and self.connected):
                             await self.connect()
                         await self._write(CHAR_CMD, packet)
-                        await asyncio.sleep(0.35)       # let the state report arrive
+                        await asyncio.sleep(0.35)  # let the state report arrive
                         self.fails, self.error = 0, None
                         log.info("%s <- %s ok (%s)", self.mac, packet.hex(), self.state)
                         return True
@@ -275,9 +273,9 @@ class Fleet:
         self.lanterns = {}
         for m in known:
             self.lanterns[m.upper()] = Lantern(m, self)
-        self.on_note = on_note          # (msg, ok) -> None  : human log line
-        self.on_result = on_result      # (lantern, command_id, ok, superseded) -> None
-        self.on_new = on_new            # (lantern) -> None  : first time a MAC is heard
+        self.on_note = on_note  # (msg, ok) -> None  : human log line
+        self.on_result = on_result  # (lantern, command_id, ok, superseded) -> None
+        self.on_new = on_new  # (lantern) -> None  : first time a MAC is heard
         self.scanning = False
         self.loop = None
         self._workers = []
@@ -319,6 +317,7 @@ class Fleet:
         self.scanning = True
         self.note(f"scanning {seconds:g}s ...")
         try:
+
             def cb(dev, adv):
                 mac = dev.address.upper()
                 if is_sklight(adv) or mac in self.lanterns:

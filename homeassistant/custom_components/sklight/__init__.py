@@ -1,4 +1,5 @@
 """SKLight lanterns - Honeywell / Sky Rich Star Bluetooth wall lights."""
+
 from __future__ import annotations
 
 import logging
@@ -29,7 +30,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     entry.async_on_unload(
         bluetooth.async_register_callback(
-            hass, _seen, {"address": address, "connectable": True},
+            hass,
+            _seen,
+            {"address": address, "connectable": True},
             bluetooth.BluetoothScanningMode.ACTIVE,
         )
     )

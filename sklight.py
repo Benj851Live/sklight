@@ -17,13 +17,23 @@ Run within ~10 ft of the lanterns; their radio is weak.
 Needs python3 + bleak. Windows and Linux. Not iOS: the handshake needs the
 lantern's real MAC address, which iOS hides.
 """
+
 import argparse
 import asyncio
 import logging
 import sys
 
-from sklight_core import (ADV_NAME, SCENE_NAMES, Lantern, decode_adv, is_sklight,
-                          pkt_power, pkt_rgb, pkt_scene, pkt_white)
+from sklight_core import (
+    ADV_NAME,
+    SCENE_NAMES,
+    Lantern,
+    decode_adv,
+    is_sklight,
+    pkt_power,
+    pkt_rgb,
+    pkt_scene,
+    pkt_white,
+)
 from bleak import BleakScanner
 
 
@@ -48,8 +58,7 @@ async def main(argv):
     ap.add_argument("--seconds", type=float, default=8, help="scan window")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args(argv)
-    logging.basicConfig(level=logging.DEBUG if a.verbose else logging.WARNING,
-                        format="%(levelname)s %(message)s")
+    logging.basicConfig(level=logging.DEBUG if a.verbose else logging.WARNING, format="%(levelname)s %(message)s")
 
     want = a.mac.upper() if a.mac else None
     print(f"scanning {a.seconds:g}s for {ADV_NAME} lanterns ...")
@@ -59,8 +68,10 @@ async def main(argv):
         return 1
     for mac, (dev, adv) in sorted(found.items(), key=lambda kv: -(kv[1][1].rssi or -999)):
         info = decode_adv(adv)
-        print(f"  {mac}  rssi={adv.rssi:>4}  name={info.get('name', adv.local_name)!r}"
-              f"  password={info.get('password', '?')}")
+        print(
+            f"  {mac}  rssi={adv.rssi:>4}  name={info.get('name', adv.local_name)!r}"
+            f"  password={info.get('password', '?')}"
+        )
     if a.action == "scan":
         return 0
 
@@ -72,7 +83,7 @@ async def main(argv):
         packet = pkt_rgb(*a.args)
     elif a.action == "scene":
         if len(a.args) != 1:
-            ap.error("scene needs a number 1-9: " + ", ".join(f"{i+1}={n}" for i, n in enumerate(SCENE_NAMES)))
+            ap.error("scene needs a number 1-9: " + ", ".join(f"{i + 1}={n}" for i, n in enumerate(SCENE_NAMES)))
         packet = pkt_scene(a.args[0])
     elif a.action == "on":
         packet = pkt_power(True)

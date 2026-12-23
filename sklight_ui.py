@@ -17,6 +17,7 @@ redoes the handshake automatically.
 Labels, scene names and presets persist in sklight-ui.json next to the
 program; the log is sklight-ui.log.
 """
+
 import argparse
 import asyncio
 import datetime
@@ -63,7 +64,7 @@ class App:
         self.cfg.setdefault("labels", {})
         self.cfg.setdefault("scenes", {})
         self.cfg.setdefault("presets", [])
-        self.cfg.setdefault("expected", 0)       # 0 = don't know how many lanterns there are
+        self.cfg.setdefault("expected", 0)  # 0 = don't know how many lanterns there are
         for i, n in enumerate(core.SCENE_NAMES, 1):
             self.cfg["scenes"].setdefault(str(i), n)
         self.log = []
@@ -324,6 +325,7 @@ def ble_thread(ready):
         ready.set()
         while True:
             await asyncio.sleep(3600)
+
     asyncio.run(main())
 
 
@@ -332,8 +334,11 @@ def main():
     ap.add_argument("--port", type=int, default=0, help="fixed port (default: pick a free one)")
     ap.add_argument("--no-browser", action="store_true", help="print the URL instead of opening a browser")
     a = ap.parse_args()
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
-                        handlers=[logging.FileHandler(LOG_PATH, encoding="utf-8"), logging.StreamHandler(sys.stdout)])
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(message)s",
+        handlers=[logging.FileHandler(LOG_PATH, encoding="utf-8"), logging.StreamHandler(sys.stdout)],
+    )
     log = logging.getLogger("sklight")
 
     ready = threading.Event()

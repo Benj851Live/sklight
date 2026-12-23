@@ -1,4 +1,5 @@
 """Light entity for one SKLight lantern."""
+
 from __future__ import annotations
 
 import logging
