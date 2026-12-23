@@ -44,7 +44,10 @@ LOG_PATH = BASE / "sklight-ui.log"
 def load_cfg():
     try:
         return json.loads(CFG_PATH.read_text(encoding="utf-8"))
-    except Exception:
+    except FileNotFoundError:
+        return {}  # first run: no saved settings yet
+    except Exception as e:  # noqa: BLE001
+        logging.getLogger("sklight").warning("could not read config, using defaults: %s", e)
         return {}
 
 
@@ -248,7 +251,7 @@ drawWheel(); showCur(); poll();
 # -------------------------------------------------------------------- http --
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *_a):
-        pass
+        pass  # no per-request lines on stderr: the page address carries the access token
 
     def _auth(self):
         q = parse_qs(urlparse(self.path).query)
@@ -354,12 +357,12 @@ def main():
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
-        pass
+        pass  # Ctrl-C is the normal way to stop the UI
     finally:
         try:
             run_async(APP.fleet.close()).result(timeout=10)
-        except Exception:  # noqa: BLE001
-            pass
+        except Exception as e:  # noqa: BLE001
+            logging.getLogger("sklight").debug("closing the lantern sessions at exit failed: %s", e)
 
 
 if __name__ == "__main__":
