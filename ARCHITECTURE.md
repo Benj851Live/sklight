@@ -55,7 +55,7 @@ A user turns a lantern on, with no colour or brightness given.
 | Lantern handshake | `homeassistant/custom_components/sklight/device.py:auth_response`, used in `homeassistant/custom_components/sklight/device.py:SKLightDevice.send` | On every Bluetooth session, before any command (the challenge-response is described in `docs/protocol.md`) | no test |
 | Discovery filter | `homeassistant/custom_components/sklight/config_flow.py:_is_sklight`, `homeassistant/custom_components/sklight/manifest.json` | Only devices with the local name or the manufacturer id are offered; only connectable ones | no test |
 | One session per lantern | `homeassistant/custom_components/sklight/device.py:SKLightDevice.send` | Always: an `asyncio.Lock` per lantern; connection retries capped at six | no test |
-| Stand-alone web UI access | `sklight_ui.py:Handler._auth`, `sklight_ui.py:main` | Always: listens on the loopback interface only; every request needs a random per-run token, compared with `secrets.compare_digest` | no test |
+| Stand-alone web UI access | `sklight_ui.py:Handler._auth`, `sklight_ui.py:main` | Always: listens on the loopback interface only; every request needs a random per-run token, compared with `secrets.compare_digest` | `tests/test_ui_access_token.py`, `tests/test_ui_request_checks.py`; the full list of controls and gaps is in `SECURITY.md` |
 | Stand-alone agent key | `sklight_agent.py:http`, `sklight_agent.py:main` | The key is sent as a bearer header on each request; it comes from a flag, an environment variable, a key file or `agent.key` (not in git), which `.gitignore` excludes | no test |
 
 ## 5. Other systems it calls
@@ -67,7 +67,7 @@ A user turns a lantern on, with no colour or brightness given.
 
 ## 6. Tests
 
-No test files are in this repository, so there is no test command. A change is checked by hand: copy the folder into a Home Assistant test instance, restart, add a lantern within about 10 feet (the range the README gives) and try on, off, colour, white and a scene. The integration modules import `homeassistant` at the top, so they cannot be imported without it. The protocol code is duplicated: `sklight_core.py` serves the stand-alone tools and `homeassistant/custom_components/sklight/device.py` plus `homeassistant/custom_components/sklight/const.py` serve the integration. Change both when the protocol changes.
+`tests/` holds tests for the protocol code, the lantern session rules and the web page's access checks (run `python -m pytest`; see the README). They do not cover the integration. A change to the integration is checked by hand: copy the folder into a Home Assistant test instance, restart, add a lantern within about 10 feet (the range the README gives) and try on, off, colour, white and a scene. The integration modules import `homeassistant` at the top, so they cannot be imported without it. The protocol code is duplicated: `sklight_core.py` serves the stand-alone tools and `homeassistant/custom_components/sklight/device.py` plus `homeassistant/custom_components/sklight/const.py` serve the integration. Change both when the protocol changes.
 
 ## 7. Apply a security update
 
