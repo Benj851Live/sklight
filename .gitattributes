@@ -4,3 +4,5 @@
 # a service file from working, and a file whose hash is recorded must not change bytes.
 * text=auto eol=lf
 *.ps1 text eol=crlf
+# This script is stored with Unix line ends, so its attribute says the same.
+build/build.ps1 text eol=lf
