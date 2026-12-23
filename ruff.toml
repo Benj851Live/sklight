@@ -2,6 +2,5 @@
 # Target: the oldest Python that runs the app (README: "Python 3.9 or newer").
 line-length = 120
 target-version = "py39"
-# No file in this repository is protected, frozen, vendored or held to the same version on
-# both hosts, so nothing is excluded from formatting or linting.
+# Nothing in this repository is excluded from formatting or linting.
 extend-exclude = []
