@@ -193,8 +193,8 @@ class Lantern:
         await self._write(CHAR_TIME, time_bytes())
         try:
             await c.read_gatt_char(CHAR_TIMER)
-        except Exception:  # noqa: BLE001 - optional, mirrors the app
-            pass
+        except Exception as e:  # noqa: BLE001 - optional, mirrors the app
+            log.debug("%s optional timer read failed: %s", self.mac, e)
         self.connected = True
         log.info("%s connected + handshake ok", self.mac)
 
@@ -203,8 +203,8 @@ class Lantern:
         if c is not None:
             try:
                 await c.disconnect()
-            except Exception:  # noqa: BLE001
-                pass
+            except Exception as e:  # noqa: BLE001
+                log.debug("%s disconnect failed (dropping the session anyway): %s", self.mac, e)
 
     async def send(self, packet):
         """Send one packet, reusing the open session if the lantern kept it,
