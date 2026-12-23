@@ -9,7 +9,7 @@ left owners of the Honeywell LED Outdoor Color-Changing Wall Lantern
 (model **BT0312AA0820**, FCC ID 2AP2LBT0312AA0820) with no way to change the
 colour, stop an animation, or even turn the lights off except at the wall
 switch. This project recovers the Bluetooth protocol from the app and gives
-you three ways to use it:
+you four ways to use it:
 
 | Tool | What it is |
 |---|---|
