@@ -1,0 +1,6 @@
+# Line endings. Git stores text with Unix line ends (LF) and every checkout gets LF,
+# except the Windows script types and the single files listed below.
+# Why: a file copied to a Linux host with Windows line ends can stop a shell script or
+# a service file from working, and a file whose hash is recorded must not change bytes.
+* text=auto eol=lf
+*.ps1 text eol=crlf
