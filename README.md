@@ -143,4 +143,10 @@ No lantern or radio is needed.
 Independent project, not affiliated with Honeywell, Resideo, Sky Rich Star,
 Quanxin Lighting or ceibacity. Protocol recovered by inspecting the
 publicly distributed app for interoperability with hardware the author owns.
-MIT licence; see `LICENSE`.
+
+### Licence
+
+Free for personal, hobby, educational and other noncommercial use, including changing it and sharing it
+([PolyForm Noncommercial 1.0.0](LICENSE)). **Selling it, putting it in a product or service, or any other
+commercial use needs written permission first**: open an issue on this repository to ask for a commercial
+licence. Copies published before this change, including v1.0.0, were released under the MIT licence and keep it.
