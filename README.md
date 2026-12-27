@@ -149,4 +149,6 @@ publicly distributed app for interoperability with hardware the author owns.
 Free for personal, hobby, educational and other noncommercial use, including changing it and sharing it
 ([PolyForm Noncommercial 1.0.0](LICENSE)). **Selling it, putting it in a product or service, or any other
 commercial use needs written permission first**: open an issue on this repository to ask for a commercial
-licence. Copies published before this change, including v1.0.0, were released under the MIT licence and keep it.
+licence. This applies from version 2.0.0 on. Copies published earlier, including v1.0.0,
+were released under the MIT licence and keep it. Other people's packages inside the Windows programs keep
+their own licences; see `THIRD-PARTY-NOTICES.txt` on the Releases page.
